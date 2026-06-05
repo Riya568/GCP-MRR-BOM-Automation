@@ -1,0 +1,80 @@
+{
+  "project_name": "Project-Requirement-BOM",
+  "region": "asia-south1",
+  "pricing": {
+    "use_list_price": true,
+    "region": "asia-south1"
+  },
+
+  "instances": [
+    {
+      "name": "PI Data Archive Server",
+      "tier": "PI Data Archive Server",
+      "quantity": 2,
+      "machine_type": "e2-standard-8",
+      "os": "windows",
+      "disk_type": "pd-balanced",
+      "storage_gb": 0
+    },
+    {
+      "name": "AF + Analysis",
+      "tier": "AF + Analysis",
+      "quantity": 1,
+      "machine_type": "e2-standard-8",
+      "os": "windows",
+      "disk_type": "pd-balanced",
+      "storage_gb": 0
+    },
+    {
+      "name": "PI Vision",
+      "tier": "PI Vision",
+      "quantity": 1,
+      "machine_type": "e2-custom-8-16384",
+      "os": "windows",
+      "disk_type": "pd-balanced",
+      "storage_gb": 0
+    },
+    {
+      "name": "SQL Server Standard",
+      "tier": "SQL Server Standard",
+      "quantity": 1,
+      "machine_type": "e2-custom-8-16384",
+      "os": "windows",
+      "disk_type": "pd-balanced",
+      "storage_gb": 0,
+      "comment": "SQL Server Standard workload on Windows"
+    }
+  ],
+
+  "surrounding_services": [
+    {
+      "name": "Disk (BPD) 4TB + 150GB",
+      "type": "disk_balanced",
+      "storage_gb": 4300
+    },
+    {
+      "name": "Archive Storage (BPD)",
+      "type": "disk_balanced",
+      "storage_gb": 8192
+    },
+    {
+      "name": "Data Storage (BPD)",
+      "type": "disk_balanced",
+      "storage_gb": 3072
+    },
+    {
+      "name": "Cloud Monitoring",
+      "type": "cloud_monitoring"
+    },
+    {
+      "name": "Networking",
+      "type": "networking",
+      "data_gb": 100
+    },
+    {
+      "name": "Backup",
+      "type": "backup",
+      "backup_gb": 8192
+    }
+  ]
+}

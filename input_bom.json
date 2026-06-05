@@ -1,0 +1,80 @@
+{
+  "project_name": "Project-testing",
+  "region": "asia-south1",
+  "pricing": {
+    "use_list_price": true,
+    "region": "asia-south1"
+  },
+
+  "instances": [
+    {
+      "name": "Cloud SQL-VM",
+      "tier": "Cloud SQL-VM",
+      "quantity": 1,
+      "machine_type": "db-standard-2",
+      "os": "mysql",
+      "disk_type": "pd-ssd",
+      "storage_gb": 0,
+      "include_storage_in_compute": false
+    },
+    {
+      "name": "APP server",
+      "tier": "APP server",
+      "quantity": 1,
+      "machine_type": "n2-custom-2-10240",
+      "os": "ubuntu",
+      "disk_type": "pd-balanced",
+      "storage_gb": 150
+    },
+    {
+      "name": "API Gateway (custom via cpu/memory)",
+      "tier": "API Gateway",
+      "quantity": 1,
+      "machine_type": "n2-custom",
+      "cpu": 4,
+      "memory": 16,
+      "os": "ubuntu",
+      "disk_type": "pd-balanced",
+      "storage_gb": 100,
+      "comment": "Specify series + cpu + memory to compute custom machine cost. Memory in GiB."
+    }
+  ],
+
+  "surrounding_services": [
+    {
+      "name": "Persistent Disk",
+      "type": "persistent_disk",
+      "description": "150GB BPD (APP server disk)"
+    },
+    {
+      "name": "Cloud SQL- Storage (Go-live)",
+      "type": "disk_ssd",
+      "storage_gb": 300
+    },
+    {
+      "name": "Cloud Monitoring",
+      "type": "cloud_monitoring"
+    },
+    {
+      "name": "Backup",
+      "type": "backup",
+      "backup_multiplier": 2
+    },
+    {
+      "name": "Cloud Storage",
+      "type": "cloud_storage",
+      "storage_gb": 200,
+      "data_transfer_gb": 100
+    },
+    {
+      "name": "Networking",
+      "type": "networking",
+      "quantity": 100
+    },
+    {
+      "name": "Public IP",
+      "type": "public_ip",
+      "in_use_count": 3
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+*.xlsx
+tools/test_*.yml
+tools/test_costs.csv
